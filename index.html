@@ -18,8 +18,8 @@ body{
   color:#3a2e1f; /* متن قهوه‌ای تیره برای خوانایی روی کرمی */
   min-height:100vh;
   overflow-x:hidden;
-  user-select:none;
-  -webkit-user-select:none;
+  user-select:text;
+  -webkit-user-select:text;
   -webkit-touch-callout:none;
   position:relative;
 }
@@ -762,7 +762,7 @@ document.addEventListener('dragstart', e => {
 });
 
 // کلیدهای میانبر
-document.addEventListener('keydown', e => {
+function blockShortcut(e) {
   const key = (e.key || '').toLowerCase();
 
   // F12 - devtools
@@ -811,7 +811,18 @@ document.addEventListener('keydown', e => {
   if (key === 'escape' && modalEl.classList.contains('active')) {
     closeModal();
   }
-});
+}
+// ثبت روی document و window با capture برای مسدودسازی مطمئن‌تر Ctrl+U
+document.addEventListener('keydown', blockShortcut);
+window.addEventListener('keydown', blockShortcut, true);
+// بلاک قبل از رسیدن به مرورگر
+window.addEventListener('beforeinput', e => {
+  const key = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && key === 'u') {
+    e.preventDefault();
+    return false;
+  }
+}, true);
 
 // جلوگیری از کلیک طولانی روی موبایل (long-press)
 let touchTimer;
@@ -823,13 +834,6 @@ document.addEventListener('touchstart', e => {
 document.addEventListener('touchend', () => {
   clearTimeout(touchTimer);
 }, { passive: true });
-
-// غیرفعال کردن منوی کیبورد در برخی مرورگرها
-document.addEventListener('selectstart', e => {
-  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
-    e.preventDefault();
-  }
-});
 
 /* ============================================================
    شروع
