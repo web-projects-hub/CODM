@@ -14,8 +14,8 @@
 html{scroll-behavior:smooth}
 body{
   font-family:'Vazirmatn','Rajdhani',sans-serif;
-  background:#f4efe6; /* پس‌زمینه کرمی روشن */
-  color:#3a2e1f; /* متن قهوه‌ای تیره برای خوانایی روی کرمی */
+  background:#f4efe6;
+  color:#3a2e1f;
   min-height:100vh;
   overflow-x:hidden;
   user-select:text;
@@ -52,7 +52,7 @@ a{color:inherit;text-decoration:none}
   position:fixed;
   top:0;left:0;right:0;
   height:6px;
-  background:linear-gradient(90deg,#e6b800,#d4a017,#e6b800); /* طلایی پررنگ */
+  background:linear-gradient(90deg,#e6b800,#d4a017,#e6b800);
   z-index:1000;
   box-shadow:0 0 20px rgba(212,175,55,0.5);
 }
@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
   text-align:center;
   overflow:hidden;
   border-bottom:2px solid #d4a017;
-  background:linear-gradient(180deg,rgba(255,255,255,0.6) 0%,rgba(244,239,230,0.8) 100%); /* شفاف کرمی */
+  background:linear-gradient(180deg,rgba(255,255,255,0.6) 0%,rgba(244,239,230,0.8) 100%);
 }
 .hero-header::before{
   content:'';
@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}
   padding:0 10px;
 }
 .site-title .codm{
-  color:#b88a1a; /* طلایی تیره برای خوانایی روی کرمی */
+  color:#b88a1a;
   font-family:'Oswald','Rajdhani',sans-serif;
   font-weight:700;
   letter-spacing:6px;
@@ -231,7 +231,7 @@ main{
 /* ==================== CARD ==================== */
 .gallery-item{
   position:relative;
-  background:#fffdf8; /* کارت کرمی روشن */
+  background:#fffdf8;
   border:1px solid rgba(180,140,60,0.3);
   border-radius:6px;
   overflow:hidden;
@@ -338,7 +338,7 @@ main{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(40,30,20,0.92); /* تاریک قهوه‌ای برای مودال */
+  background:rgba(40,30,20,0.92);
   z-index:9999;
   justify-content:center;
   align-items:center;
@@ -410,6 +410,113 @@ main{
   color:#a68f72;
   letter-spacing:1px;
 }
+
+/* ==================== NEWS CARD & MODAL ==================== */
+.news-card{
+  position:relative;
+  background:linear-gradient(135deg,#fffdf8 0%,#f9f3e3 100%);
+  border:1px solid rgba(180,140,60,0.35);
+  border-radius:6px;
+  overflow:hidden;
+  cursor:pointer;
+  padding:22px 18px;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform 0.35s cubic-bezier(.2,.8,.2,1),box-shadow 0.35s,border-color 0.35s;
+  animation:fadeIn 0.5s ease both;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+.news-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:#d4a017;
+  box-shadow:0 12px 40px rgba(212,175,55,0.3),0 0 60px rgba(212,175,55,0.15);
+  z-index:5;
+}
+.news-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#d4a017,transparent);
+  opacity:0.6;
+}
+.news-card-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.news-icon{
+  width:44px;height:44px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#e6b800,#d4a017);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 18px rgba(212,175,55,0.45),inset 0 0 6px rgba(255,255,255,0.4);
+}
+.news-icon svg{width:22px;height:22px;fill:#3a2e1f}
+.news-badge{
+  font-family:'Oswald',sans-serif;
+  font-size:0.62rem;
+  letter-spacing:1.5px;
+  padding:2px 8px;
+  background:rgba(212,175,55,0.2);
+  border:1px solid rgba(180,140,60,0.6);
+  border-radius:3px;
+  color:#8a6a12;
+}
+.news-card h3{
+  font-family:'Vazirmatn',sans-serif;
+  font-size:1.02rem;
+  font-weight:700;
+  color:#3a2e1f;
+  line-height:1.6;
+  margin-bottom:10px;
+}
+.news-card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'Oswald','Vazirmatn',sans-serif;
+  font-size:0.72rem;
+  color:#8b7355;
+  letter-spacing:1px;
+}
+.news-read-more{
+  color:#b88a1a;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.news-read-more::after{content:'←';font-size:0.9rem}
+
+.news-modal-body{
+  max-width:min(900px,95vw);
+  max-height:70vh;
+  width:100%;
+  background:linear-gradient(135deg,#fffdf8 0%,#f9f3e3 100%);
+  border:1px solid rgba(212,175,55,0.5);
+  border-radius:8px;
+  padding:30px 28px;
+  overflow-y:auto;
+  box-shadow:0 0 60px rgba(212,175,55,0.25);
+  color:#3a2e1f;
+  line-height:2.1;
+  font-size:1rem;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.news-modal-body::-webkit-scrollbar{width:8px}
+.news-modal-body::-webkit-scrollbar-track{background:rgba(180,140,60,0.1);border-radius:4px}
+.news-modal-body::-webkit-scrollbar-thumb{background:#d4a017;border-radius:4px}
+.news-modal-body::-webkit-scrollbar-thumb:hover{background:#b88a1a}
 
 /* ==================== LOADING ==================== */
 .loader{
@@ -496,6 +603,11 @@ footer .foot-sub{
   .modal-close{top:10px;right:10px;width:42px;height:42px}
   .section-title{font-size:1.2rem}
   .section-title::before,.section-title::after{width:25px;margin:0 8px}
+  .news-card{min-height:auto;padding:16px 14px}
+  .news-card h3{font-size:0.9rem}
+  .news-modal-body{padding:22px 18px;font-size:0.92rem}
+  .news-icon{width:36px;height:36px}
+  .news-icon svg{width:18px;height:18px}
 }
 @media(max-width:480px){
   main{padding:20px 12px 60px}
@@ -503,6 +615,7 @@ footer .foot-sub{
   .item-label{padding:20px 8px 6px}
   .item-label h3{font-size:0.72rem}
   .badge{font-size:0.55rem;padding:1px 5px}
+  .news-card h3{font-size:0.82rem}
 }
 </style>
 </head>
@@ -521,6 +634,7 @@ footer .foot-sub{
   <nav class="nav-tabs">
     <button class="tab-btn active" data-tab="videos">فیلم‌ها</button>
     <button class="tab-btn" data-tab="images">تصاویر</button>
+    <button class="tab-btn" data-tab="news">اخبار</button>
   </nav>
 </header>
 
@@ -550,11 +664,10 @@ footer .foot-sub{
    ============================================================ */
 const TOTAL_VIDEOS = 120;
 const TOTAL_IMAGES = 120;
+const TOTAL_NEWS = 120;
 
 /* ============================================================
-   لیست ویدیوها — نام ظاهری هر ویدیو رو اینجا تغییر بده
-   فایل باید دقیقاً با نام i.mp4 در ریشه ریپازیتوری باشد
-   برای تغییر نام ظاهری: مقدار title را عوض کن
+   لیست ویدیوها
    ============================================================ */
 const videoTitles = {
   1:  'تریلر رسمی',
@@ -562,12 +675,11 @@ const videoTitles = {
   3:  'معرفی فصل جدید',
   4:  'بهترین لحظات',
   5:  'آپدیت بزرگ',
-  /* ... اینجا می‌تونی هر شماره‌ای رو با نام دلخواه پر کنی */
-  /* اگه خالی بذاری، به صورت «فیلم شماره X» نمایش داده می‌شه */
+  /* ... */
 };
 
 /* ============================================================
-   لیست تصاویر — نام ظاهری هر تصویر
+   لیست تصاویر
    ============================================================ */
 const imageTitles = {
   1:  'پوستر رسمی',
@@ -577,13 +689,28 @@ const imageTitles = {
 };
 
 /* ============================================================
+   لیست اخبار — نام ظاهری هر خبر رو اینجا تغییر بده
+   فایل باید دقیقاً با نام i.txt در ریشه ریپازیتوری باشد
+   ============================================================ */
+const newsTitles = {
+  1:  'خبر شماره 1',
+  2:  'خبر شماره 2',
+  3:  'خبر شماره 3',
+  /* ... */
+};
+
+/* ============================================================
    ساخت آرایه اسلات‌ها
    ============================================================ */
 function buildSlots(type) {
-  const total = type === 'video' ? TOTAL_VIDEOS : TOTAL_IMAGES;
-  const titlesMap = type === 'video' ? videoTitles : imageTitles;
-  const ext = type === 'video' ? 'mp4' : 'jpg';
-  const label = type === 'video' ? 'فیلم' : 'تصویر';
+  let total, titlesMap, ext, label;
+  if (type === 'video') {
+    total = TOTAL_VIDEOS; titlesMap = videoTitles; ext = 'mp4'; label = 'فیلم';
+  } else if (type === 'image') {
+    total = TOTAL_IMAGES; titlesMap = imageTitles; ext = 'jpg'; label = 'تصویر';
+  } else {
+    total = TOTAL_NEWS; titlesMap = newsTitles; ext = 'txt'; label = 'خبر';
+  }
   const slots = [];
   for (let i = 1; i <= total; i++) {
     slots.push({
@@ -598,7 +725,8 @@ function buildSlots(type) {
 
 const allSlots = {
   videos: buildSlots('video'),
-  images: buildSlots('image')
+  images: buildSlots('image'),
+  news:   buildSlots('news')
 };
 
 /* ============================================================
@@ -636,8 +764,12 @@ async function renderGallery(tab) {
   currentTab = tab;
   const slots = allSlots[tab];
   const isVideo = tab === 'videos';
+  const isImage = tab === 'images';
+  const isNews  = tab === 'news';
 
-  sectionTitleEl.textContent = isVideo ? 'فیلم‌های کالاف دیوتی' : 'تصاویر کالاف دیوتی';
+  if (isVideo) sectionTitleEl.textContent = 'فیلم‌های کالاف دیوتی';
+  else if (isImage) sectionTitleEl.textContent = 'تصاویر کالاف دیوتی';
+  else sectionTitleEl.textContent = 'اخبار کالاف دیوتی';
 
   galleryEl.innerHTML = `
     <div class="loader">
@@ -645,7 +777,6 @@ async function renderGallery(tab) {
       <p>SCANNING DATABASE...</p>
     </div>`;
 
-  // بررسی همزمان (batched) برای سرعت بیشتر
   const results = await Promise.all(
     slots.map(async slot => {
       const exists = await fileExists(slot.file);
@@ -658,12 +789,14 @@ async function renderGallery(tab) {
   galleryEl.innerHTML = '';
 
   if (found.length === 0) {
+    const ext = isVideo ? 'mp4' : isImage ? 'jpg' : 'txt';
+    const total = isVideo ? TOTAL_VIDEOS : isImage ? TOTAL_IMAGES : TOTAL_NEWS;
     galleryEl.innerHTML = `
       <div class="empty-state">
         <h3>NO DATA FOUND</h3>
         <p>
           هنوز فایلی در این بخش آپلود نشده.<br>
-          فایل‌ها مثل <code>1.${isVideo ? 'mp4' : 'jpg'}</code> تا <code>${isVideo ? TOTAL_VIDEOS : TOTAL_IMAGES}.${isVideo ? 'mp4' : 'jpg'}</code>
+          فایل‌ها مثل <code>1.${ext}</code> تا <code>${total}.${ext}</code>
           در اینجا قرار میگیره.
         </p>
       </div>`;
@@ -672,24 +805,42 @@ async function renderGallery(tab) {
 
   found.forEach((slot, i) => {
     const card = document.createElement('div');
-    card.className = 'gallery-item';
     card.style.animationDelay = `${Math.min(i * 0.03, 0.6)}s`;
 
-    if (isVideo) {
+    if (isNews) {
+      card.className = 'news-card';
       card.innerHTML = `
-        <video src="${slot.file}" muted preload="metadata" playsinline></video>
-        <div class="play-overlay"></div>
-        <div class="item-label">
-          <h3>${escapeHtml(slot.title)}</h3>
-          <span class="badge">VIDEO ${slot.index}</span>
+        <div class="news-card-top">
+          <div class="news-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-2 14H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2z"/>
+            </svg>
+          </div>
+          <span class="news-badge">NEWS ${slot.index}</span>
+        </div>
+        <h3>${escapeHtml(slot.title)}</h3>
+        <div class="news-card-footer">
+          <span>مشاهده خبر</span>
+          <span class="news-read-more">ادامه</span>
         </div>`;
     } else {
-      card.innerHTML = `
-        <img src="${slot.file}" alt="${escapeHtml(slot.title)}" loading="lazy">
-        <div class="item-label">
-          <h3>${escapeHtml(slot.title)}</h3>
-          <span class="badge">IMAGE ${slot.index}</span>
-        </div>`;
+      card.className = 'gallery-item';
+      if (isVideo) {
+        card.innerHTML = `
+          <video src="${slot.file}" muted preload="metadata" playsinline></video>
+          <div class="play-overlay"></div>
+          <div class="item-label">
+            <h3>${escapeHtml(slot.title)}</h3>
+            <span class="badge">VIDEO ${slot.index}</span>
+          </div>`;
+      } else {
+        card.innerHTML = `
+          <img src="${slot.file}" alt="${escapeHtml(slot.title)}" loading="lazy">
+          <div class="item-label">
+            <h3>${escapeHtml(slot.title)}</h3>
+            <span class="badge">IMAGE ${slot.index}</span>
+          </div>`;
+      }
     }
 
     card.addEventListener('click', () => openModal(slot));
@@ -713,13 +864,34 @@ function openModal(slot) {
              controlslist="nodownload noplaybackrate"
              disablepictureinpicture
              oncontextmenu="return false"></video>`;
-  } else {
+    modalCaptionEl.textContent = slot.title;
+    modalEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  } else if (slot.type === 'image') {
     modalBodyEl.innerHTML = `
       <img src="${slot.file}" alt="${escapeHtml(slot.title)}">`;
+    modalCaptionEl.textContent = slot.title;
+    modalEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  } else {
+    // اخبار
+    modalBodyEl.innerHTML = `
+      <div class="news-modal-body" id="newsContent">در حال بارگذاری متن خبر...</div>`;
+    modalCaptionEl.textContent = slot.title;
+    modalEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    fetch(slot.file)
+      .then(r => r.text())
+      .then(text => {
+        const el = document.getElementById('newsContent');
+        if (el) el.textContent = text || 'متنی برای نمایش وجود ندارد.';
+      })
+      .catch(() => {
+        const el = document.getElementById('newsContent');
+        if (el) el.textContent = 'خطا در بارگذاری متن خبر.';
+      });
   }
-  modalCaptionEl.textContent = slot.title;
-  modalEl.classList.add('active');
-  document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
@@ -748,26 +920,22 @@ tabBtns.forEach(btn => {
 /* ============================================================
    محافظت از محتوا — جلوگیری از دانلود و کپی
    ============================================================ */
-// کلیک راست
 document.addEventListener('contextmenu', e => {
   e.preventDefault();
   return false;
 });
 
-// کشیدن تصویر / ویدیو (drag)
 document.addEventListener('dragstart', e => {
   if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
     e.preventDefault();
   }
 });
 
-// کلیدهای میانبر
 function blockShortcut(e) {
   const key = (e.key || '').toLowerCase();
   const code = (e.code || '').toLowerCase();
   const keyCode = e.keyCode || e.which;
 
-  // F12 - devtools
   if (key === 'f12' || code === 'f12' || keyCode === 123) {
     e.preventDefault();
     e.stopPropagation();
@@ -775,7 +943,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+S / Cmd+S - save
   if ((e.ctrlKey || e.metaKey) && (key === 's' || code === 'keys' || keyCode === 83)) {
     e.preventDefault();
     e.stopPropagation();
@@ -783,7 +950,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+U / Cmd+U - view source (مسدودسازی کامل)
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey &&
       (key === 'u' || code === 'keyu' || keyCode === 85)) {
     e.preventDefault();
@@ -792,7 +958,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+Shift+I / Cmd+Shift+I - devtools (مسدودسازی کامل)
   if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
       (key === 'i' || code === 'keyi' || keyCode === 73)) {
     e.preventDefault();
@@ -801,7 +966,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+Shift+J / Cmd+Shift+J - console
   if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
       (key === 'j' || code === 'keyj' || keyCode === 74)) {
     e.preventDefault();
@@ -810,7 +974,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+Shift+C / Cmd+Shift+C - inspect
   if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
       (key === 'c' || code === 'keyc' || keyCode === 67)) {
     e.preventDefault();
@@ -819,7 +982,6 @@ function blockShortcut(e) {
     return false;
   }
 
-  // Ctrl+P / Cmd+P - print
   if ((e.ctrlKey || e.metaKey) && (key === 'p' || code === 'keyp' || keyCode === 80)) {
     e.preventDefault();
     e.stopPropagation();
@@ -827,17 +989,14 @@ function blockShortcut(e) {
     return false;
   }
 
-  // ESC برای بستن مودال
   if (key === 'escape' && modalEl.classList.contains('active')) {
     closeModal();
   }
 }
 
-// ثبت روی document و window با capture برای مسدودسازی مطمئن‌تر
 document.addEventListener('keydown', blockShortcut, true);
 window.addEventListener('keydown', blockShortcut, true);
 
-// بلاک قبل از رسیدن به مرورگر (برای Ctrl+U)
 window.addEventListener('beforeinput', e => {
   const key = (e.key || '').toLowerCase();
   if ((e.ctrlKey || e.metaKey) && (key === 'u' || e.keyCode === 85)) {
@@ -848,7 +1007,6 @@ window.addEventListener('beforeinput', e => {
   }
 }, true);
 
-// بلاک اضافی برای Ctrl+U در keypress
 window.addEventListener('keypress', e => {
   const key = (e.key || '').toLowerCase();
   if ((e.ctrlKey || e.metaKey) && (key === 'u' || e.keyCode === 85)) {
@@ -859,7 +1017,6 @@ window.addEventListener('keypress', e => {
   }
 }, true);
 
-// جلوگیری از کلیک طولانی روی موبایل (long-press)
 let touchTimer;
 document.addEventListener('touchstart', e => {
   if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
