@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سرزمین کالاف | 𝑪𝑶𝑫𝑴</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==================== RESET ==================== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn','Rajdhani',sans-serif;
+  background:#f4efe6; /* پس‌زمینه کرمی روشن */
+  color:#3a2e1f; /* متن قهوه‌ای تیره برای خوانایی روی کرمی */
+  min-height:100vh;
+  overflow-x:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(212,175,55,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(212,175,55,0.10) 0%, transparent 45%),
+    linear-gradient(135deg,#f9f5ec 0%,#efe7d6 50%,#f9f5ec 100%);
+  z-index:-2;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(180,140,60,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,140,60,0.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  z-index:-1;
+  pointer-events:none;
+}
+img,video{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+a{color:inherit;text-decoration:none}
+
+/* ==================== HUD TOP BAR ==================== */
+.top-hud{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg,#e6b800,#d4a017,#e6b800); /* طلایی پررنگ */
+  z-index:1000;
+  box-shadow:0 0 20px rgba(212,175,55,0.5);
+}
+
+/* ==================== HEADER ==================== */
+.hero-header{
+  position:relative;
+  padding:30px 20px 20px;
+  text-align:center;
+  overflow:hidden;
+  border-bottom:2px solid #d4a017;
+  background:linear-gradient(180deg,rgba(255,255,255,0.6) 0%,rgba(244,239,230,0.8) 100%); /* شفاف کرمی */
+}
+.hero-header::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,0.15),transparent);
+  transform:translateX(-100%);
+  animation:shine 6s infinite;
+  pointer-events:none;
+}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* Header Banner (824x125 poster) */
+.header-banner{
+  position:relative;
+  max-width:824px;
+  width:100%;
+  height:125px;
+  margin:0 auto 25px;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid rgba(180,140,60,0.4);
+  box-shadow:0 0 30px rgba(212,175,55,0.2),inset 0 0 20px rgba(0,0,0,0.1);
+  background:#efe7d6 center/cover no-repeat url('header.jpg');
+}
+.header-banner::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(50,40,20,0.6) 100%);
+  pointer-events:none;
+}
+.banner-label{
+  position:absolute;
+  bottom:8px;
+  right:14px;
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#f9f5ec;
+  text-shadow:0 0 8px rgba(180,140,60,0.9);
+  z-index:2;
+}
+
+/* ==================== TITLE ==================== */
+.site-title{
+  font-family:'Vazirmatn',sans-serif;
+  font-weight:900;
+  font-size:clamp(2rem,6vw,3.6rem);
+  letter-spacing:2px;
+  color:#3a2e1f;
+  text-shadow:
+    0 0 10px rgba(212,175,55,0.4),
+    0 0 30px rgba(212,175,55,0.2),
+    0 0 60px rgba(212,175,55,0.1);
+  margin-bottom:6px;
+  position:relative;
+  display:inline-block;
+  padding:0 10px;
+}
+.site-title .codm{
+  color:#b88a1a; /* طلایی تیره برای خوانایی روی کرمی */
+  font-family:'Oswald','Rajdhani',sans-serif;
+  font-weight:700;
+  letter-spacing:6px;
+  filter:drop-shadow(0 0 12px rgba(212,175,55,0.5));
+}
+.site-subtitle{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(0.75rem,2vw,1.05rem);
+  letter-spacing:8px;
+  color:#8b7355;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.site-subtitle span{color:#b88a1a}
+
+/* ==================== NAV TABS ==================== */
+.nav-tabs{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:22px auto 10px;
+  flex-wrap:wrap;
+  max-width:900px;
+}
+.tab-btn{
+  font-family:'Vazirmatn','Oswald',sans-serif;
+  font-weight:700;
+  font-size:0.95rem;
+  letter-spacing:2px;
+  padding:12px 34px;
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(180,140,60,0.4);
+  color:#5c4a33;
+  cursor:pointer;
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.tab-btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),transparent 60%);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.tab-btn:hover{
+  color:#b88a1a;
+  border-color:#d4a017;
+  transform:translateY(-2px);
+  box-shadow:0 4px 20px rgba(212,175,55,0.3);
+}
+.tab-btn:hover::before{opacity:1}
+.tab-btn.active{
+  background:linear-gradient(135deg,#e6b800,#d4a017);
+  color:#3a2e1f;
+  border-color:#d4a017;
+  box-shadow:0 0 25px rgba(212,175,55,0.5);
+}
+
+/* ==================== MAIN ==================== */
+main{
+  max-width:1500px;
+  margin:0 auto;
+  padding:30px 20px 80px;
+  position:relative;
+  z-index:1;
+}
+.section-title{
+  font-family:'Oswald','Vazirmatn',sans-serif;
+  font-size:1.6rem;
+  font-weight:700;
+  letter-spacing:4px;
+  color:#b88a1a;
+  text-align:center;
+  margin:30px 0 20px;
+  position:relative;
+  text-shadow:0 0 15px rgba(212,175,55,0.3);
+}
+.section-title::before,.section-title::after{
+  content:'';
+  display:inline-block;
+  width:50px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#d4a017);
+  vertical-align:middle;
+  margin:0 15px;
+}
+.section-title::after{
+  background:linear-gradient(90deg,#d4a017,transparent);
+}
+
+/* ==================== GALLERY GRID ==================== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:18px;
+}
+
+/* ==================== CARD ==================== */
+.gallery-item{
+  position:relative;
+  background:#fffdf8; /* کارت کرمی روشن */
+  border:1px solid rgba(180,140,60,0.3);
+  border-radius:6px;
+  overflow:hidden;
+  cursor:pointer;
+  aspect-ratio:16/10;
+  transition:transform 0.35s cubic-bezier(.2,.8,.2,1),box-shadow 0.35s,border-color 0.35s;
+  animation:fadeIn 0.5s ease both;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.gallery-item:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:#d4a017;
+  box-shadow:0 12px 40px rgba(212,175,55,0.3),0 0 60px rgba(212,175,55,0.15);
+  z-index:5;
+}
+.gallery-item::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:40px;height:40px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.6),transparent);
+  clip-path:polygon(0 0,100% 0,0 100%);
+  z-index:3;
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.gallery-item:hover::before{opacity:1}
+
+.gallery-item img,
+.gallery-item video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+  transition:filter 0.3s;
+}
+.gallery-item:hover img,
+.gallery-item:hover video{filter:brightness(1.05) contrast(1.05)}
+
+/* Play button overlay for videos */
+.play-overlay{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:64px;height:64px;
+  background:rgba(212,175,55,0.92);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  box-shadow:0 0 30px rgba(212,175,55,0.5),inset 0 0 10px rgba(255,255,255,0.3);
+  transition:transform 0.3s,background 0.3s;
+  pointer-events:none;
+}
+.play-overlay::after{
+  content:'';
+  width:0;height:0;
+  border-right:18px solid #3a2e1f;
+  border-top:11px solid transparent;
+  border-bottom:11px solid transparent;
+  margin-right:-4px;
+}
+.gallery-item:hover .play-overlay{
+  transform:translate(-50%,-50%) scale(1.15);
+  background:#fff;
+}
+
+/* Item label */
+.item-label{
+  position:absolute;
+  bottom:0;right:0;left:0;
+  padding:26px 14px 10px;
+  background:linear-gradient(transparent,rgba(50,40,20,0.85));
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.item-label h3{
+  font-family:'Vazirmatn',sans-serif;
+  font-size:0.95rem;
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 0 6px rgba(0,0,0,0.8);
+}
+.item-label .badge{
+  font-family:'Oswald',sans-serif;
+  font-size:0.65rem;
+  letter-spacing:1.5px;
+  padding:2px 8px;
+  background:rgba(212,175,55,0.3);
+  border:1px solid rgba(212,175,55,0.8);
+  border-radius:3px;
+  color:#fff;
+  white-space:nowrap;
+}
+
+/* ==================== MODAL ==================== */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(40,30,20,0.92); /* تاریک قهوه‌ای برای مودال */
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:60px 20px 20px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.modal.active{display:flex;animation:modalIn 0.25s ease}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+
+.modal-close{
+  position:absolute;
+  top:20px;right:25px;
+  width:48px;height:48px;
+  background:rgba(212,175,55,0.2);
+  border:1px solid rgba(212,175,55,0.6);
+  color:#e6b800;
+  font-size:1.6rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:4px;
+  transition:all 0.25s;
+  z-index:10;
+}
+.modal-close:hover{
+  background:#e6b800;
+  color:#3a2e1f;
+  transform:rotate(90deg);
+}
+
+.modal-body{
+  max-width:min(1200px,95vw);
+  max-height:78vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+.modal-body img,
+.modal-body video{
+  max-width:100%;
+  max-height:78vh;
+  border-radius:6px;
+  border:1px solid rgba(212,175,55,0.5);
+  box-shadow:0 0 60px rgba(212,175,55,0.2);
+  pointer-events:auto;
+  user-drag:none;
+  -webkit-user-drag:none;
+}
+.modal-body video{pointer-events:auto}
+
+.modal-caption{
+  margin-top:18px;
+  font-family:'Vazirmatn',sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+  color:#e6b800;
+  letter-spacing:1px;
+  text-align:center;
+  text-shadow:0 0 10px rgba(212,175,55,0.4);
+}
+.modal-hint{
+  margin-top:6px;
+  font-size:0.78rem;
+  color:#a68f72;
+  letter-spacing:1px;
+}
+
+/* ==================== LOADING ==================== */
+.loader{
+  grid-column:1/-1;
+  text-align:center;
+  padding:60px 20px;
+  color:#b88a1a;
+}
+.loader .spinner{
+  width:50px;height:50px;
+  margin:0 auto 20px;
+  border:3px solid rgba(212,175,55,0.2);
+  border-top-color:#d4a017;
+  border-radius:50%;
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader p{
+  font-family:'Oswald',sans-serif;
+  letter-spacing:3px;
+  font-size:0.9rem;
+  color:#8b7355;
+}
+
+/* ==================== EMPTY STATE ==================== */
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  padding:70px 20px;
+  border:1px dashed rgba(180,140,60,0.4);
+  border-radius:8px;
+  background:rgba(255,253,248,0.6);
+}
+.empty-state h3{
+  font-family:'Oswald',sans-serif;
+  color:#b88a1a;
+  letter-spacing:3px;
+  font-size:1.2rem;
+  margin-bottom:10px;
+}
+.empty-state p{
+  color:#7a6650;
+  font-size:0.9rem;
+  line-height:1.8;
+}
+.empty-state code{
+  background:rgba(212,175,55,0.15);
+  color:#b88a1a;
+  padding:2px 8px;
+  border-radius:3px;
+  font-size:0.85rem;
+}
+
+/* ==================== FOOTER ==================== */
+footer{
+  text-align:center;
+  padding:40px 20px 30px;
+  border-top:1px solid rgba(180,140,60,0.2);
+  background:rgba(255,255,255,0.5);
+  position:relative;
+  z-index:1;
+}
+footer .foot-title{
+  font-family:'Oswald',sans-serif;
+  color:#b88a1a;
+  letter-spacing:4px;
+  font-size:0.95rem;
+  margin-bottom:8px;
+}
+footer .foot-sub{
+  color:#8b7355;
+  font-size:0.78rem;
+  letter-spacing:1px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:768px){
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .header-banner{height:auto;aspect-ratio:824/125}
+  .tab-btn{padding:10px 20px;font-size:0.85rem}
+  .play-overlay{width:48px;height:48px}
+  .play-overlay::after{border-right-width:14px;border-top-width:9px;border-bottom-width:9px}
+  .item-label h3{font-size:0.8rem}
+  .modal-close{top:10px;right:10px;width:42px;height:42px}
+  .section-title{font-size:1.2rem}
+  .section-title::before,.section-title::after{width:25px;margin:0 8px}
+}
+@media(max-width:480px){
+  main{padding:20px 12px 60px}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+  .item-label{padding:20px 8px 6px}
+  .item-label h3{font-size:0.72rem}
+  .badge{font-size:0.55rem;padding:1px 5px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-hud"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hero-header">
+  <div class="header-banner">
+    <span class="banner-label">CALL OF DUTY MOBILE</span>
+  </div>
+  <h1 class="site-title">سرزمین کالاف | <span class="codm">𝑪𝑶𝑫𝑴</span></h1>
+  <p class="site-subtitle">NEWS <span>&</span> UPDATES <span>GALLERY</span></p>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="videos">فیلم‌ها</button>
+    <button class="tab-btn" data-tab="images">تصاویر</button>
+  </nav>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+  <h2 class="section-title" id="sectionTitle">فیلم‌های کالاف دیوتی</h2>
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <button class="modal-close" id="modalClose" aria-label="بستن">✕</button>
+  <div class="modal-body" id="modalBody"></div>
+  <p class="modal-caption" id="modalCaption"></p>
+  <p class="modal-hint">برای بستن، روی ضربدر بالا یا بیرون کادر کلیک کنید</p>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-title">SIRZAMIN-E-COD | 𝑪𝑶𝑫𝑴</div>
+  <div class="foot-sub">تمام حقوق محفوظ است — محتوای اختصاصی</div>
+</footer>
+
+<script>
+/* ============================================================
+   تنظیمات اصلی
+   ============================================================ */
+const TOTAL_VIDEOS = 120;
+const TOTAL_IMAGES = 120;
+
+/* ============================================================
+   لیست ویدیوها — نام ظاهری هر ویدیو رو اینجا تغییر بده
+   فایل باید دقیقاً با نام i.mp4 در ریشه ریپازیتوری باشد
+   برای تغییر نام ظاهری: مقدار title را عوض کن
+   ============================================================ */
+const videoTitles = {
+  1:  'تریلر رسمی',
+  2:  'گیم‌پلی بتل رویال',
+  3:  'معرفی فصل جدید',
+  4:  'بهترین لحظات',
+  5:  'آپدیت بزرگ',
+  /* ... اینجا می‌تونی هر شماره‌ای رو با نام دلخواه پر کنی */
+  /* اگه خالی بذاری، به صورت «فیلم شماره X» نمایش داده می‌شه */
+};
+
+/* ============================================================
+   لیست تصاویر — نام ظاهری هر تصویر
+   ============================================================ */
+const imageTitles = {
+  1:  'پوستر رسمی',
+  2:  'اسکرین‌شات گیم‌پلی',
+  3:  'سینمای بازی',
+  /* ... */
+};
+
+/* ============================================================
+   ساخت آرایه اسلات‌ها
+   ============================================================ */
+function buildSlots(type) {
+  const total = type === 'video' ? TOTAL_VIDEOS : TOTAL_IMAGES;
+  const titlesMap = type === 'video' ? videoTitles : imageTitles;
+  const ext = type === 'video' ? 'mp4' : 'jpg';
+  const label = type === 'video' ? 'فیلم' : 'تصویر';
+  const slots = [];
+  for (let i = 1; i <= total; i++) {
+    slots.push({
+      index: i,
+      file: `${i}.${ext}`,
+      type: type,
+      title: titlesMap[i] || `${label} شماره ${i}`
+    });
+  }
+  return slots;
+}
+
+const allSlots = {
+  videos: buildSlots('video'),
+  images: buildSlots('image')
+};
+
+/* ============================================================
+   DOM refs
+   ============================================================ */
+const galleryEl = document.getElementById('gallery');
+const sectionTitleEl = document.getElementById('sectionTitle');
+const modalEl = document.getElementById('modal');
+const modalBodyEl = document.getElementById('modalBody');
+const modalCaptionEl = document.getElementById('modalCaption');
+const modalCloseEl = document.getElementById('modalClose');
+const tabBtns = document.querySelectorAll('.tab-btn');
+
+let currentTab = 'videos';
+
+/* ============================================================
+   بررسی وجود فایل
+   ============================================================ */
+function fileExists(url) {
+  return new Promise(resolve => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('HEAD', url, true);
+    xhr.timeout = 8000;
+    xhr.onload = () => resolve(xhr.status === 200);
+    xhr.onerror = () => resolve(false);
+    xhr.ontimeout = () => resolve(false);
+    xhr.send();
+  });
+}
+
+/* ============================================================
+   رندر گالری
+   ============================================================ */
+async function renderGallery(tab) {
+  currentTab = tab;
+  const slots = allSlots[tab];
+  const isVideo = tab === 'videos';
+
+  sectionTitleEl.textContent = isVideo ? 'فیلم‌های کالاف دیوتی' : 'تصاویر کالاف دیوتی';
+
+  galleryEl.innerHTML = `
+    <div class="loader">
+      <div class="spinner"></div>
+      <p>SCANNING DATABASE...</p>
+    </div>`;
+
+  // بررسی همزمان (batched) برای سرعت بیشتر
+  const results = await Promise.all(
+    slots.map(async slot => {
+      const exists = await fileExists(slot.file);
+      return exists ? slot : null;
+    })
+  );
+
+  const found = results.filter(Boolean);
+
+  galleryEl.innerHTML = '';
+
+  if (found.length === 0) {
+    galleryEl.innerHTML = `
+      <div class="empty-state">
+        <h3>NO DATA FOUND</h3>
+        <p>
+          هنوز فایلی در این بخش آپلود نشده.<br>
+          فایل‌ها را با نام‌هایی مثل <code>1.${isVideo ? 'mp4' : 'jpg'}</code> تا <code>${isVideo ? TOTAL_VIDEOS : TOTAL_IMAGES}.${isVideo ? 'mp4' : 'jpg'}</code>
+          در ریشه ریپازیتوری قرار بده.
+        </p>
+      </div>`;
+    return;
+  }
+
+  found.forEach((slot, i) => {
+    const card = document.createElement('div');
+    card.className = 'gallery-item';
+    card.style.animationDelay = `${Math.min(i * 0.03, 0.6)}s`;
+
+    if (isVideo) {
+      card.innerHTML = `
+        <video src="${slot.file}" muted preload="metadata" playsinline></video>
+        <div class="play-overlay"></div>
+        <div class="item-label">
+          <h3>${escapeHtml(slot.title)}</h3>
+          <span class="badge">VIDEO ${slot.index}</span>
+        </div>`;
+    } else {
+      card.innerHTML = `
+        <img src="${slot.file}" alt="${escapeHtml(slot.title)}" loading="lazy">
+        <div class="item-label">
+          <h3>${escapeHtml(slot.title)}</h3>
+          <span class="badge">IMAGE ${slot.index}</span>
+        </div>`;
+    }
+
+    card.addEventListener('click', () => openModal(slot));
+    galleryEl.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ============================================================
+   مودال
+   ============================================================ */
+function openModal(slot) {
+  if (slot.type === 'video') {
+    modalBodyEl.innerHTML = `
+      <video src="${slot.file}" controls autoplay playsinline
+             controlslist="nodownload noplaybackrate"
+             disablepictureinpicture
+             oncontextmenu="return false"></video>`;
+  } else {
+    modalBodyEl.innerHTML = `
+      <img src="${slot.file}" alt="${escapeHtml(slot.title)}">`;
+  }
+  modalCaptionEl.textContent = slot.title;
+  modalEl.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modalEl.classList.remove('active');
+  modalBodyEl.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+modalCloseEl.addEventListener('click', closeModal);
+modalEl.addEventListener('click', e => {
+  if (e.target === modalEl) closeModal();
+});
+
+/* ============================================================
+   تب‌ها
+   ============================================================ */
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('active')) return;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.tab);
+  });
+});
+
+/* ============================================================
+   محافظت از محتوا — جلوگیری از دانلود و کپی
+   ============================================================ */
+// کلیک راست
+document.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  return false;
+});
+
+// کشیدن تصویر / ویدیو (drag)
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+    e.preventDefault();
+  }
+});
+
+// کلیدهای میانبر
+document.addEventListener('keydown', e => {
+  const key = (e.key || '').toLowerCase();
+
+  // F12 - devtools
+  if (key === 'f12') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+S / Cmd+S - save
+  if ((e.ctrlKey || e.metaKey) && key === 's') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+U / Cmd+U - view source
+  if ((e.ctrlKey || e.metaKey) && key === 'u') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+Shift+I / Cmd+Shift+I - devtools
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'i') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+Shift+J / Cmd+Shift+J - console
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'j') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+Shift+C / Cmd+Shift+C - inspect
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'c') {
+    e.preventDefault();
+    return false;
+  }
+
+  // Ctrl+P / Cmd+P - print
+  if ((e.ctrlKey || e.metaKey) && key === 'p') {
+    e.preventDefault();
+    return false;
+  }
+
+  // ESC برای بستن مودال
+  if (key === 'escape' && modalEl.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+// جلوگیری از کلیک طولانی روی موبایل (long-press)
+let touchTimer;
+document.addEventListener('touchstart', e => {
+  if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+    touchTimer = setTimeout(() => { /* noop */ }, 800);
+  }
+}, { passive: true });
+document.addEventListener('touchend', () => {
+  clearTimeout(touchTimer);
+}, { passive: true });
+
+// غیرفعال کردن منوی کیبورد در برخی مرورگرها
+document.addEventListener('selectstart', e => {
+  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    e.preventDefault();
+  }
+});
+
+/* ============================================================
+   شروع
+   ============================================================ */
+renderGallery('videos');
+</script>
+
+</body>
+</html>
