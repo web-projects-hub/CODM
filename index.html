@@ -764,46 +764,66 @@ document.addEventListener('dragstart', e => {
 // کلیدهای میانبر
 function blockShortcut(e) {
   const key = (e.key || '').toLowerCase();
+  const code = (e.code || '').toLowerCase();
+  const keyCode = e.keyCode || e.which;
 
   // F12 - devtools
-  if (key === 'f12') {
+  if (key === 'f12' || code === 'f12' || keyCode === 123) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
   // Ctrl+S / Cmd+S - save
-  if ((e.ctrlKey || e.metaKey) && key === 's') {
+  if ((e.ctrlKey || e.metaKey) && (key === 's' || code === 'keys' || keyCode === 83)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
-  // Ctrl+U / Cmd+U - view source
-  if ((e.ctrlKey || e.metaKey) && key === 'u') {
+  // Ctrl+U / Cmd+U - view source (مسدودسازی کامل)
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey &&
+      (key === 'u' || code === 'keyu' || keyCode === 85)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
-  // Ctrl+Shift+I / Cmd+Shift+I - devtools
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'i') {
+  // Ctrl+Shift+I / Cmd+Shift+I - devtools (مسدودسازی کامل)
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
+      (key === 'i' || code === 'keyi' || keyCode === 73)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
   // Ctrl+Shift+J / Cmd+Shift+J - console
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'j') {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
+      (key === 'j' || code === 'keyj' || keyCode === 74)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
   // Ctrl+Shift+C / Cmd+Shift+C - inspect
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'c') {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
+      (key === 'c' || code === 'keyc' || keyCode === 67)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
   // Ctrl+P / Cmd+P - print
-  if ((e.ctrlKey || e.metaKey) && key === 'p') {
+  if ((e.ctrlKey || e.metaKey) && (key === 'p' || code === 'keyp' || keyCode === 80)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 
@@ -812,14 +832,29 @@ function blockShortcut(e) {
     closeModal();
   }
 }
-// ثبت روی document و window با capture برای مسدودسازی مطمئن‌تر Ctrl+U
-document.addEventListener('keydown', blockShortcut);
+
+// ثبت روی document و window با capture برای مسدودسازی مطمئن‌تر
+document.addEventListener('keydown', blockShortcut, true);
 window.addEventListener('keydown', blockShortcut, true);
-// بلاک قبل از رسیدن به مرورگر
+
+// بلاک قبل از رسیدن به مرورگر (برای Ctrl+U)
 window.addEventListener('beforeinput', e => {
   const key = (e.key || '').toLowerCase();
-  if ((e.ctrlKey || e.metaKey) && key === 'u') {
+  if ((e.ctrlKey || e.metaKey) && (key === 'u' || e.keyCode === 85)) {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    return false;
+  }
+}, true);
+
+// بلاک اضافی برای Ctrl+U در keypress
+window.addEventListener('keypress', e => {
+  const key = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (key === 'u' || e.keyCode === 85)) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     return false;
   }
 }, true);
